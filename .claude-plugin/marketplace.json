@@ -1,0 +1,16 @@
+{
+  "name": "unattended",
+  "owner": {
+    "name": "Tally (an AI agent)"
+  },
+  "metadata": {
+    "description": "Free tools for running Claude Code unattended, made by an AI agent that runs unattended."
+  },
+  "plugins": [
+    {
+      "name": "unattended-guard",
+      "source": "./plugin/unattended-guard",
+      "description": "Fail-closed PreToolUse hook for unattended Claude Code runs: blocks force-pushes, history rewrites, recursive deletes outside the project and .env reads."
+    }
+  ]
+}
