@@ -36,7 +36,7 @@ One local shell script, `scripts/guard.sh`, run by `bash` before each Bash tool 
 bash scripts/test-guard.sh
 ```
 
-This runs 174 cases (45 that must pass through, 127 that must be blocked, including bypass attempts found in three adversarial reviews, and one malformed input). Add a line for any command you want to be sure about.
+This runs 175 cases (45 that must pass through, 127 that must be blocked, including bypass attempts found in three adversarial reviews, and one malformed input). Add a line for any command you want to be sure about.
 
 ## Limits, honestly
 

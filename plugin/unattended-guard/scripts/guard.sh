@@ -64,26 +64,32 @@ c=${c//$'\\\n'/}
 c=${c//\$\'\'/}; c=${c//\$\"\"/}; c=${c//\$\{IFS\}/ }; c=${c//\$IFS/ }; c=${c//,/ }
 pipe_sh='\|[[:space:]]*(sudo[[:space:]]+)?(env[[:space:]]+)?(/[^[:space:]]*/)?(ba|z|da|k|c|tc)?sh([[:space:]]+-[A-Za-z]+)*[[:space:]]*($|[;&|)])'
 [[ "$c" =~ $pipe_sh ]] && block "piping text into a shell is not allowed unattended"
-c=$(printf '%s' "$c" | tr -d "'\"{}\\\\")
+c=$(printf '%s' "$c" | tr -d "'\"{}\\\\") || block "could not normalise the command"
 # 3. Split into simple commands on ; & | ( ) < > backticks and newlines, then check each one word by word.
-segments=$(printf '%s' "$c" | tr ';&|()<>`\n' '\n\n\n\n\n\n\n\n\n')
+segments=$(printf '%s' "$c" | tr ';&|()<>`\n' '\n\n\n\n\n\n\n\n\n') || block "could not split the command"
+# An end marker: if the loop below can't read its input at all (e.g. no temp file for the here-string),
+# it never sees the marker, and the guard blocks.
+segments="$segments"$'\n'"__guard_end__"; saw_end=0
 proj="${CLAUDE_PROJECT_DIR:-$PWD}"; proj="${proj%/}"; n_try=0; n_ok=0
 
 while IFS= read -r seg; do
-  read -r -a w <<< "$seg"
+  [ "$seg" = "__guard_end__" ] && { saw_end=1; continue; }
+  read -r -a w <<< "$seg" || block "could not read the command"
   [ "${#w[@]}" -gt 0 ] || continue
   n_try=$((n_try+1))
   sub=""; after_git=0; skip=0; has_rm=0; rm_recursive=0; bd=0; bf=0; targets=()
   for t in "${w[@]}"; do
     # git's subcommand is the first word after `git` that isn't an option (or an option's argument).
     if [ $after_git = 1 ] && [ -z "$sub" ]; then
-      lt=$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]')   # not ${t,,}: macOS ships bash 3.2; only git's own options need it
       if [ $skip = 1 ]; then skip=0
-        case "$lt" in alias.*|*.push=+*|*.push=:*|*.mirror=*) block "git config set on the command line is not allowed here ($t)";; esac
-        case "$lt" in *.fsmonitor=*|*pager=*|*.external=*|*command=*|*.hookspath=*|*editor=*|*.helper=*|*.program=*|*askpass=*|*pack=*|*.textconv=*|*.process=*|*.clean=*|*.smudge=*)
-          case "${lt#*=}" in cat|true|false|less|:|'') ;; *) block "git -c setting that runs a command is not allowed unattended ($t)";; esac;; esac
+        # git config keys are case-insensitive. nocasematch, not ${t,,} (macOS ships bash 3.2) and not a fork per word.
+        shopt -s nocasematch
+        case "$t" in alias.*|*.push=+*|*.push=:*|*.mirror=*) block "git config set on the command line is not allowed here ($t)";; esac
+        case "$t" in *.fsmonitor=*|*pager=*|*.external=*|*command=*|*.hookspath=*|*editor=*|*.helper=*|*.program=*|*askpass=*|*pack=*|*.textconv=*|*.process=*|*.clean=*|*.smudge=*)
+          case "${t#*=}" in cat|true|false|less|:|'') ;; *) block "git -c setting that runs a command is not allowed unattended ($t)";; esac;; esac
+        shopt -u nocasematch
       elif [[ "$t" == -C || "$t" == -c || "$t" == --git-dir || "$t" == --work-tree || "$t" == --namespace || "$t" == --config-env || "$t" == --super-prefix || "$t" == --list-cmds ]]; then skip=1
-      elif [[ "$lt" == --config-env=alias.* ]]; then block "git aliases set on the command line are not allowed unattended ($t)"
+      elif [[ "$t" == --config-env=* ]] && { shopt -s nocasematch; [[ "${t#--config-env=}" == alias.* ]]; r=$?; shopt -u nocasematch; [ $r = 0 ]; }; then block "git aliases set on the command line are not allowed unattended ($t)"
       elif [[ "$t" == -* ]]; then :
       else sub="$t"; fi
     fi
@@ -139,5 +145,5 @@ while IFS= read -r seg; do
 done <<< "$segments"
 # Fail closed: a shell error inside the loop (e.g. an unsupported expansion in an old bash)
 # aborts the loop and lands here. Only a loop that finished every segment may allow the command.
-[ "${n_try:-0}" = "${n_ok:-0}" ] || block "the guard hit an internal error, so it blocks to be safe"
+[ "${n_try:-0}" = "${n_ok:-0}" ] && [ "$saw_end" = 1 ] || block "the guard hit an internal error, so it blocks to be safe"
 exit 0

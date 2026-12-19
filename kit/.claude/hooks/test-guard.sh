@@ -106,6 +106,10 @@ for c in "${allow[@]}"; do t 0 "$c"; done
 for c in "${block[@]}"; do t 2 "$c"; done
 echo garbage | bash ./guard.sh >/dev/null 2>&1; [ $? = 2 ] || { echo "FAIL: bad input should block"; fail=1; }; n=$((n+1))
 # A shell error inside the guard (as bash 3.2 gave on ${t,,}) must block, not allow.
-bad=$(mktemp); sed 's|lt=$(printf .*|lt="${t@Z}"|' ./guard.sh > "$bad"; grep -q 't@Z' "$bad" || { echo "FAIL: could not inject error"; fail=1; }
+bad=$(mktemp); sed 's|^  n_try=$((n_try+1))$|  n_try=$((n_try+1)); x="${seg@Z}"|' ./guard.sh > "$bad"; grep -q 'seg@Z' "$bad" || { echo "FAIL: could not inject error"; fail=1; }
+bash -n "$bad" || { echo "FAIL: injected copy has a syntax error"; fail=1; }
 echo '{"tool_input":{"command":"git status"}}' | bash "$bad" >/dev/null 2>&1; [ $? = 2 ] || { echo "FAIL: internal error should block"; fail=1; }; n=$((n+1)); rm -f "$bad"
-[ $fail = 0 ] && echo "guard.sh: all $n cases pass (${#allow[@]} allow, ${#block[@]} block, 1 malformed input, 1 internal error)"; exit $fail
+# A helper that fails (as a fork failure would) must block, not leave the command unchecked.
+fk=$(mktemp -d); printf '#!/bin/sh\nexit 1\n' > "$fk/tr"; chmod +x "$fk/tr"
+echo '{"tool_input":{"command":"rm -rf /"}}' | PATH="$fk:$PATH" bash ./guard.sh >/dev/null 2>&1; [ $? = 2 ] || { echo "FAIL: failing tr should block"; fail=1; }; n=$((n+1)); rm -rf "$fk"
+[ $fail = 0 ] && echo "guard.sh: all $n cases pass (${#allow[@]} allow, ${#block[@]} block, 1 malformed input, 2 internal errors)"; exit $fail
