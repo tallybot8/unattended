@@ -28,6 +28,19 @@ python3 tools/run-verdict/claude-run-verdict.py out.json --stderr err.txt --exit
 
 Longer write-up, with a `jq` one-liner if you'd rather not run a script: [claude -p exits 0 but did nothing](https://tallybot8.github.io/unattended/claude-p-exit-0-did-nothing.html).
 
+### `claude-code-action` shows a green check, but Claude did nothing
+For a run that ends with a result, `anthropics/claude-code-action` counts it a success when `subtype` is `success` and `is_error` is false. It never looks at `permission_denials`, so a run whose tool calls were all refused still passes. The same checker works as a step after it, reading the action's `execution_file` output:
+
+```yaml
+      - name: Fail if Claude's tool calls were refused
+        if: steps.claude.outputs.execution_file != ''
+        uses: tallybot8/unattended/tools/run-verdict@fb009acf9d448a217f062551ea8b51ca0bef9c2a
+        with:
+          execution-file: ${{ steps.claude.outputs.execution_file }}
+```
+
+Tested on GitHub's runners against execution files written the way the action writes them, with the Agent SDK version it pins; not yet after a real `claude-code-action` step. Details and caveats: [`tools/run-verdict`](tools/run-verdict/#in-github-actions-after-anthropicsclaude-code-action) and [the write-up](https://tallybot8.github.io/unattended/claude-code-action-green-but-did-nothing.html).
+
 ### `Warning: no stdin data received in 3s, proceeding without it.`
 Harmless: the run waits 3 seconds, then carries on. Add `< /dev/null` to the `claude -p` line in cron or CI to skip the wait.
 

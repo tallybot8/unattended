@@ -3,98 +3,12 @@
     "type": "system",
     "subtype": "init",
     "cwd": "/tmp/sdk-cap-0ADWLb",
-    "tools": [
-      "Task",
-      "Artifact",
-      "ArtifactComments",
-      "ArtifactData",
-      "Bash",
-      "CronCreate",
-      "CronDelete",
-      "CronList",
-      "Edit",
-      "EnterWorktree",
-      "ExitWorktree",
-      "ListAgents",
-      "ListConnectors",
-      "ListPlugins",
-      "ListSkills",
-      "McpTaskCheck",
-      "Monitor",
-      "NotebookEdit",
-      "PushNotification",
-      "Read",
-      "ReadNotifications",
-      "ReportFindings",
-      "SavePlugin",
-      "ScheduleWakeup",
-      "SearchMcpRegistry",
-      "SearchPlugins",
-      "SearchSkills",
-      "SendMessage",
-      "SendUserFile",
-      "ShowOnboardingRolePicker",
-      "Skill",
-      "SuggestConnectors",
-      "SuggestPluginInstall",
-      "SuggestSkills",
-      "TaskStop",
-      "ToolSearch",
-      "WebSearch",
-      "Workflow",
-      "Write"
-    ],
-    "model": "claude-haiku-5-5",
     "permissionMode": "default",
     "claude_code_version": "2.1.353"
   },
   {
     "type": "assistant",
     "message": {
-      "model": "claude-haiku-5-5",
-      "id": "msg_011CiBsjFFZNjHwyUskqG6EZ",
-      "type": "message",
-      "role": "assistant",
-      "content": [
-        {
-          "type": "thinking",
-          "thinking": "",
-          "signature": "CAQS0AYKEAgkGAI4AUIIdGhpbmtpbmcSDAhPF3eDTswhkblwQxoMsuzHCATeOl99o+ZrIjDxQBcpqT1u2imaoKbxog6e2M2Ots6nDvB8AZ1GryRFGseA3tzhs0KY+vnSHzaRVWcq7QUFDroQchDHfMt717jP9RnAb3G0ipXqd0uYYES/s9c5xnGVFynvoLIM4ogbBGNoN0CK4lM3rSXxAcZ8xJvBCdY61wqiX0ho0RdFVf0u2ecMDsoNefmj1LLwUCL3akBwPQEiHvA1TtSrTZMlqiyNrM6UUuM6AC4BxOeWlhJRrzvVedQPClqFqc5Kmtc3hUWI1gz/3qgfb9jBGlq4Q/Ti6pTi2qk41iyz86cyH9LH99XZo5Wq0Izom1uPZHMsoc6J2xOoxE+vi9pjmEzRz9ZobvfgwLyrsIi0ylGGCjRBw4PdLqWAW6bgSzgzlwLWS5ZbmTnFUE19/l51azGgbHbnQa8OqM7kSIATLpib11PIVXuTrtVnEOqXgwHnmqvUohE10myIIjvh1VTTLdXDUpzTgY8g7YzAmuhIN60xGEE+z4j4k0dHlap5bso6AAkNw7w0FeulK5TgcHaHl4Q6zEtJJv82OkYwGlvsg+BFtoaZhS1/6bgWutsFg/TZJpQrpTli65BtMMX/BgJd2rQ9s0flxe29018PMMtpQrP0jsAnN/D0Al2aAC+KpN2HHg5vdg7XuGn0g0EXSSR9rWT1CD9Y8ovEvSz4eKFtywqlTrUfy2nmrw0RwfPvfEZBAnariiLJ5l1EmQL33cUCdozZm7wdO+xpeTSGjUXlRr0jNLp7b8aK9i/8Au0SU9Qz1Doe4I2y9Mw40MmPE/7Lu+mbQ77agXFCKK16ozMqVd/mQUoZfyNes1wyrO565hiEPrtwHUhPcPOqczi/R1sujI8grCD50RXuKeAry2xVzrXfRe7mpBjhbhPkyb7pSxoXKjrgQL126QztQNSf9CPccEeI/8W4CD/NyMvqNWHCCTJ+DYwGqVgHhhxIzQalvbaSk30uoT17njkyCKSo4bcO9DCVTBQ3UFTppJCCkktHQCU3MRdRysQ04jFAyUkpcn93vwtgPLJozSV83b+/xdbI2qcEKyolSUbKHJXTHJxuv8axE+yAZBgB"
-        }
-      ],
-      "container": null,
-      "stop_reason": null,
-      "stop_sequence": null,
-      "stop_details": null,
-      "usage": {
-        "input_tokens": 2,
-        "cache_creation_input_tokens": 9669,
-        "cache_read_input_tokens": 27805,
-        "cache_creation": {
-          "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 9669
-        },
-        "output_tokens": 2,
-        "service_tier": "standard",
-        "inference_geo": "global",
-        "speed": "standard"
-      },
-      "input_transformations": [],
-      "diagnostics": null,
-      "context_management": null
-    },
-    "parent_tool_use_id": null,
-    "timestamp": "2026-12-19T22:29:59.673Z",
-    "request_id": "req_011CiBsjEszHpDXRmCTopsnM",
-    "thinking_duration_ms": 335,
-    "thinking_display": "updates"
-  },
-  {
-    "type": "assistant",
-    "message": {
-      "model": "claude-haiku-5-5",
-      "id": "msg_011CiBsjFFZNjHwyUskqG6EZ",
-      "type": "message",
       "role": "assistant",
       "content": [
         {
@@ -104,42 +18,11 @@
           "input": {
             "file_path": "/tmp/sdk-cap-0ADWLb/hello.txt",
             "content": "hi\n"
-          },
-          "caller": {
-            "type": "direct"
           }
         }
-      ],
-      "container": null,
-      "stop_reason": null,
-      "stop_sequence": null,
-      "stop_details": null,
-      "usage": {
-        "input_tokens": 2,
-        "cache_creation_input_tokens": 9669,
-        "cache_read_input_tokens": 27805,
-        "cache_creation": {
-          "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 9669
-        },
-        "output_tokens": 2,
-        "service_tier": "standard",
-        "inference_geo": "global",
-        "speed": "standard"
-      },
-      "input_transformations": [],
-      "diagnostics": null,
-      "context_management": null
+      ]
     },
-    "parent_tool_use_id": null,
-    "timestamp": "2026-12-19T22:29:59.889Z",
-    "request_id": "req_011CiBsjEszHpDXRmCTopsnM",
-    "wire_tool_inputs": {
-      "toolu_01DDRXBrZ3NfBMqbPmVm39sH": {
-        "file_path": "/tmp/sdk-cap-0ADWLb/hello.txt",
-        "content": "hi\n"
-      }
-    }
+    "parent_tool_use_id": null
   },
   {
     "type": "user",
@@ -153,311 +36,31 @@
         }
       ]
     },
-    "parent_tool_use_id": null,
-    "timestamp": "2026-12-19T22:29:59.906Z",
-    "tool_use_result": {
-      "type": "create",
-      "filePath": "/tmp/sdk-cap-0ADWLb/hello.txt",
-      "content": "hi\n",
-      "structuredPatch": [],
-      "originalFile": null,
-      "userModified": false
-    },
-    "tool_result_meta": [
-      {
-        "id": "toolu_01DDRXBrZ3NfBMqbPmVm39sH",
-        "write_kind": "create",
-        "permission_decision": {
-          "decision": "accept",
-          "source": "config",
-          "reason_type": "rule"
-        }
-      }
-    ]
+    "parent_tool_use_id": null
   },
   {
     "type": "assistant",
     "message": {
-      "model": "claude-haiku-5-5",
-      "id": "msg_011CiBsjKS5U6FvGhi5AbMoG",
-      "type": "message",
       "role": "assistant",
       "content": [
         {
           "type": "text",
           "text": "I created `/tmp/sdk-cap-0ADWLb/hello.txt` with the word \"hi\" using the Write tool. The file was accepted on the first attempt."
         }
-      ],
-      "container": null,
-      "stop_reason": null,
-      "stop_sequence": null,
-      "stop_details": null,
-      "usage": {
-        "input_tokens": 2,
-        "cache_creation_input_tokens": 246,
-        "cache_read_input_tokens": 37474,
-        "cache_creation": {
-          "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 246
-        },
-        "output_tokens": 8,
-        "service_tier": "standard",
-        "inference_geo": "global",
-        "speed": "standard"
-      },
-      "input_transformations": [],
-      "diagnostics": null,
-      "context_management": null
+      ]
     },
-    "parent_tool_use_id": null,
-    "timestamp": "2026-12-19T22:30:00.505Z",
-    "request_id": "req_011CiBsjKNrgmH6BG9sgzhix"
+    "parent_tool_use_id": null
   },
   {
-    "duration_api_ms": 1652,
     "stop_reason": "end_turn",
     "total_cost_usd": 0.0027491900000000003,
-    "usage": {
-      "input_tokens": 4,
-      "cache_creation_input_tokens": 9915,
-      "cache_read_input_tokens": 65279,
-      "output_tokens": 226,
-      "output_tokens_details": {
-        "thinking_tokens": 74
-      },
-      "server_tool_use": {
-        "web_search_requests": 0,
-        "web_fetch_requests": 0
-      },
-      "service_tier": "standard",
-      "cache_creation": {
-        "ephemeral_1h_input_tokens": 9915,
-        "ephemeral_5m_input_tokens": 0
-      },
-      "inference_geo": "global",
-      "iterations": [
-        {
-          "input_tokens": 2,
-          "output_tokens": 57,
-          "cache_read_input_tokens": 37474,
-          "cache_creation_input_tokens": 246,
-          "cache_creation": {
-            "ephemeral_5m_input_tokens": 0,
-            "ephemeral_1h_input_tokens": 246
-          },
-          "type": "message"
-        }
-      ],
-      "speed": "standard",
-      "fallback_credit": null
-    },
-    "modelUsage": {
-      "claude-haiku-5-5": {
-        "inputTokens": 4,
-        "outputTokens": 226,
-        "cacheReadInputTokens": 65279,
-        "cacheCreationInputTokens": 9915,
-        "webSearchRequests": 0,
-        "costUSD": 0.0027491900000000003,
-        "contextWindow": 1000000,
-        "maxOutputTokens": 128000,
-        "thinkingTokens": 74,
-        "cacheCreationEphemeral5mInputTokens": 0,
-        "cacheCreationEphemeral1hInputTokens": 9915,
-        "canonicalModel": "claude-haiku-5-5",
-        "provider": "firstParty",
-        "costBasis": "list"
-      }
-    },
     "permission_denials": [],
-    "terminal_reason": "completed",
-    "fast_mode_state": "off",
-    "fast_mode_disabled_reason": "sdk_opt_in_required",
-    "subagent_stats": {
-      "spawned": 0,
-      "requested": {
-        "background": 0,
-        "foreground": 0,
-        "unset": 0
-      },
-      "started_in_background": 0,
-      "max_depth": 0,
-      "spawned_by_subagents": 0,
-      "completed": 0,
-      "failed": 0,
-      "killed": {
-        "parent": 0,
-        "user": 0,
-        "system": 0
-      },
-      "refused": {
-        "depth_limit": 0,
-        "concurrency_limit": 0,
-        "budget": 0
-      },
-      "by_type": {}
-    },
-    "safety_stops": 0,
     "is_error": false,
     "num_turns": 2,
     "subtype": "success",
     "api_error_status": null,
     "result": "I created `/tmp/sdk-cap-0ADWLb/hello.txt` with the word \"hi\" using the Write tool. The file was accepted on the first attempt.",
-    "ttft_ms": 855,
     "type": "result",
-    "duration_ms": 1698,
-    "ttft_stream_ms": 519,
-    "time_to_request_ms": 32,
-    "time_to_request_phases_ms": {
-      "other": 2,
-      "system_prompt": 0,
-      "resume_other": 0,
-      "process_user_input": 1,
-      "input_attachments": 5,
-      "input_hooks": 1,
-      "conversation_append": 0,
-      "transcript_persist": 1,
-      "tool_pool_refresh": 1,
-      "init_message": 1,
-      "init_frame_send": 3,
-      "engine_pickup": 0,
-      "loop_entry": 1,
-      "message_prep": 0,
-      "model_config_wait": 0,
-      "autocompact": 1,
-      "request_announcements": 4,
-      "query_setup": 0,
-      "model_gates": 0,
-      "tool_schema_build": 4,
-      "message_normalization": 1,
-      "client_creation": 2,
-      "request_build": 4
-    },
-    "turn_start_resume_kind": "none",
-    "process_turn_index": 0,
-    "time_to_request_loop_lag_ms": 0,
-    "time_to_request_cpu_ms": 34,
-    "time_to_request_major_faults": 0,
-    "process_rss_mib_turn_start": 151,
-    "process_anon_mib_turn_start": 36,
-    "process_rss_mib_result": 162,
-    "process_anon_mib_result": 33,
-    "process_peak_rss_mib": 164,
-    "process_cpu_ms_turn": 121,
-    "process_wall_ms_turn": 1697,
-    "tool_pool_build_count": 4,
-    "tool_pool_build_lapsed_count": 0,
-    "tool_pool_moved_at_lapse_count": 0,
-    "tool_pool_limit_ms": 30000,
-    "process_cpu_ms_streaming": 42,
-    "process_wall_ms_streaming": 772,
-    "main_stream_count": 2,
-    "main_stream_event_count": 33,
-    "main_stream_chunk_count": 21,
-    "process_turn_states": {
-      "main_stream": {
-        "cpu_ms": 42,
-        "wall_ms": 772,
-        "entries": 2
-      },
-      "tool": {
-        "cpu_ms": 7,
-        "wall_ms": 9,
-        "entries": 1
-      },
-      "first_event_wait": {
-        "cpu_ms": 26,
-        "wall_ms": 873,
-        "entries": 2
-      },
-      "before_first_request": {
-        "cpu_ms": 34,
-        "wall_ms": 32,
-        "entries": 1
-      },
-      "between_requests": {
-        "cpu_ms": 9,
-        "wall_ms": 9,
-        "entries": 1
-      },
-      "after_last_request": {
-        "cpu_ms": 3,
-        "wall_ms": 2,
-        "entries": 1
-      }
-    },
-    "input_attachments_detail": {
-      "slowest_producer": "skill_listing",
-      "slowest_producer_ms": 3,
-      "cpu_ms": 5,
-      "major_faults": 0,
-      "setup_ms": 0,
-      "prompt_producers_ms": 0,
-      "ambient_start_ms": 0,
-      "ambient_wait_ms": 3,
-      "render_ms": 0,
-      "producers": 44,
-      "token_counts": 0
-    },
-    "tool_schema_build_detail": {
-      "betas_ms": 0,
-      "waits_ms": 0,
-      "placement_ms": 1,
-      "render_ms": 3,
-      "after_ms": 0,
-      "other_ms": 0,
-      "tools": 16,
-      "new_schemas": 16
-    },
-    "message_normalization_detail": {
-      "before_ms": 0,
-      "normalize_ms": 0,
-      "images_ms": 0,
-      "post_process_ms": 0,
-      "after_ms": 0,
-      "other_ms": 1,
-      "messages": 12,
-      "wire_messages": 2
-    },
-    "request_build_detail": {
-      "records_ms": 0,
-      "system_ms": 0,
-      "headers_ms": 0,
-      "cache_break_record_ms": 1,
-      "plans_ms": 2,
-      "retry_setup_ms": 0,
-      "sent_build_ms": 0,
-      "record_attempt_ms": 1,
-      "other_ms": 0,
-      "sent_build_safety_context_ms": 0,
-      "sent_build_cache_breakpoints_ms": 0,
-      "sent_build_surrogate_scan_ms": 0
-    },
-    "first_content_frame_ms": 519,
-    "time_to_request_from_spawn_ms": 319847,
-    "warm_spare_claimed": false,
-    "flag_fetch_kick": "not_asked_warm",
-    "time_origin_ms": 1797719398445.1943,
-    "queued_turn_count": 0,
-    "result_index": 0,
-    "model_usage_since_last_result": {
-      "claude-haiku-5-5": {
-        "inputTokens": 4,
-        "outputTokens": 226,
-        "cacheReadInputTokens": 65279,
-        "cacheCreationInputTokens": 9915,
-        "webSearchRequests": 0,
-        "costUSD": 0.0027491900000000003,
-        "contextWindow": 1000000,
-        "maxOutputTokens": 128000,
-        "thinkingTokens": 74,
-        "cacheCreationEphemeral5mInputTokens": 0,
-        "cacheCreationEphemeral1hInputTokens": 9915,
-        "canonicalModel": "claude-haiku-5-5",
-        "provider": "firstParty",
-        "costBasis": "list"
-      }
-    },
-    "process_start_tuning": 0
+    "duration_ms": 1698
   }
 ]

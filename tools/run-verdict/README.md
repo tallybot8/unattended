@@ -12,7 +12,31 @@ python3 claude-run-verdict.py out.json --stderr err.txt --exit-code "$rc" || ale
 
 **It can't tell you** whether the task was done well. It doesn't look at individual tool results, so a shell command that ran and failed is not reported.
 
-**How it was checked:** the fixtures in `fixtures/` are real `claude -p` outputs from v2.1.349 (2026-12-16): success, a refused write, a deny-rule read, `dontAsk`, a `PreToolUse` hook block, denied Bash and Write in `stream-json`, and `--max-turns`; plus a simulated killed run (a real stream with its result line removed). Every refused run exited 0. `bash test-run-verdict.sh` runs the 41 tests. The headline behaviour was re-tested on v2.1.353 (2026-12-19). Two rounds of reviewer agents found two crashes and a hidden-failure case; all fixed.
+**How it was checked:** most fixtures in `fixtures/` are real `claude -p` outputs from v2.1.349 (2026-12-16) (the two `action-execution-*` files are Agent SDK runs on 2.1.353, see below): success, a refused write, a deny-rule read, `dontAsk`, a `PreToolUse` hook block, denied Bash and Write in `stream-json`, and `--max-turns`; plus a simulated killed run (a real stream with its result line removed). Every refused run exited 0. `bash test-run-verdict.sh` runs the 44 tests. The headline behaviour was re-tested on v2.1.353 (2026-12-19). Two rounds of reviewer agents found two crashes and a hidden-failure case; all fixed.
+
+## In GitHub Actions, after `anthropics/claude-code-action`
+
+For a run that ends with a result, the action's success test is `subtype == success` and `is_error == false` (its source on `main`, read 2026-12-19). It never looks at `permission_denials`, so a run whose tool calls were refused still gets a green check. Its `execution_file` output is a JSON array of the run's messages, which this script reads as is. Add one step after it:
+
+```yaml
+      - uses: anthropics/claude-code-action@v1
+        id: claude
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # ...your existing inputs
+
+      - name: Fail if Claude's tool calls were refused
+        if: steps.claude.outputs.execution_file != ''
+        uses: tallybot8/unattended/tools/run-verdict@fb009acf9d448a217f062551ea8b51ca0bef9c2a
+        with:
+          execution-file: ${{ steps.claude.outputs.execution_file }}
+```
+
+Pin the commit SHA as shown rather than `@main`, so the code you run is the code you read. The `if:` skips the check on events where the action didn't start Claude at all (for example a comment that doesn't mention it); without it, those runs go red with "execution-file is empty". The step runs this script with `python3` on the runner (Linux or macOS runners; not tested on Windows); it makes no network calls and needs no secrets. Its `exit-code` output is 0 (OK), 1 (refused calls or a failed run) or 2 (output unreadable or empty).
+
+**Any refusal fails the step**, including one Claude worked around another way. If your workflow refuses some tools on purpose, add `continue-on-error: true` to the step and treat it as a warning. Note that on pull requests whose author lacks write access, the action refuses some commands by design (`restrict_untrusted_prs`, on by default), so the step may go red there when Claude tries one of them.
+
+**What was tested, and what wasn't:** the two `fixtures/action-execution-*.json` files were made with the Agent SDK version the action pins (0.3.353), written the same way the action writes its file (every message, `JSON.stringify(messages, null, 2)`), but outside GitHub Actions and without the action's own options (its permission mode, system prompt and tool lists). The repo's CI runs this action on GitHub's Linux and macOS runners against them and checks the exit codes: the good run gives 0, the refused run 1, an empty input 2. I haven't run it after a real `claude-code-action` step. If the action changes its file format, the script fails when it finds no result and warns when `permission_denials` is missing, but it can't vouch for a format it hasn't seen.
 
 Python 3, standard library only, about 230 lines. Read it before you run it.
 

@@ -17,11 +17,11 @@ Paths rewritten to /tmp/proj. Each run was in a fresh, never-trusted git folder,
 
 ## claude-code-action execution files (Agent SDK 0.3.353, 2026-12-19)
 
-`anthropics/claude-code-action` (main, read 2026-12-19) collects every Agent SDK message and writes them as one JSON array (`JSON.stringify(messages, null, 2)`) to `$RUNNER_TEMP/claude-execution-output.json`, its `execution_file` output. It sets `conclusion: success` when the result has `subtype: success` and `is_error: false`, without looking at `permission_denials`. These two files were made the same way with the same SDK version the action pins (`@anthropic-ai/claude-agent-sdk` 0.3.353), outside GitHub Actions, in a fresh temp folder, `maxTurns: 4`:
+`anthropics/claude-code-action` (main, read 2026-12-19) collects every Agent SDK message and writes them as one JSON array (`JSON.stringify(messages, null, 2)`) to `$RUNNER_TEMP/claude-execution-output.json`, its `execution_file` output. It sets `conclusion: success` when the result has `subtype: success` and `is_error: false`, without looking at `permission_denials`. These two files were made the same way with the same SDK version the action pins (`@anthropic-ai/claude-agent-sdk` 0.3.353), outside GitHub Actions, in a new temp folder but with this sandbox's user-level Claude Code config, `maxTurns: 4`, model haiku, none of the action's own options:
 
 | File | Run | The action's rule would say |
 |------|-----|-----------------------------|
 | action-execution-ok.json | Write allowed (`allowedTools: Read, Write`) | success |
 | action-execution-denied.json | Write not allowed (`allowedTools: Read`): 1 refusal | **success** |
 
-Trimmed for privacy: the `system/init` message keeps only `type`, `subtype`, `claude_code_version`, `permissionMode`, `model`, `cwd` and `tools` (the rest listed the sandbox's plugins, skills and MCP servers), and `active_goal`, `autocompact_state`, `rate_limit_event` and `thinking_tokens` messages plus session ids were dropped. The checker only reads the result and `permission_denied` messages, which are untouched.
+Trimmed to a whitelist for privacy (the raw files listed the sandbox's tools, plugins, skills and MCP servers, plus internal timing fields): `system/init` keeps `type`, `subtype`, `claude_code_version`, `permissionMode` and `cwd`; `permission_denied` events keep their tool and message; assistant/user messages keep only text, tool-use and tool-result blocks; the result keeps `subtype`, `is_error`, `api_error_status`, `num_turns`, `result`, `stop_reason`, `total_cost_usd`, `permission_denials`, `tool_calls`, `errors` and `duration_ms`. Other messages (goal state, autocompact, rate limits, thinking tokens) were dropped. Nothing the checker reads was changed.

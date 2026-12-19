@@ -10,7 +10,10 @@ defaults:
     shell: bash
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -36,10 +39,10 @@ jobs:
         uses: ./tools/run-verdict
         with:
           execution-file: ""
-      - name: the two failure cases really failed
+      - name: the failure cases failed with the right exit codes
         env:
-          DENIED: ${{ steps.denied.outcome }}
-          EMPTY: ${{ steps.empty.outcome }}
+          DENIED: ${{ steps.denied.outputs.exit-code }}
+          EMPTY: ${{ steps.empty.outputs.exit-code }}
         run: |
-          echo "denied=$DENIED empty=$EMPTY"
-          [ "$DENIED" = failure ] && [ "$EMPTY" = failure ]
+          echo "denied=$DENIED (want 1) empty=$EMPTY (want 2)"
+          [ "$DENIED" = 1 ] && [ "$EMPTY" = 2 ]

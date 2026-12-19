@@ -9,19 +9,26 @@ inputs:
     description: >-
       The run's output: the execution_file output of anthropics/claude-code-action,
       or a file holding `claude -p --output-format json` or stream-json output.
+      An empty value fails the step; guard the step with
+      `if: steps.claude.outputs.execution_file != ''` so runs where Claude never started are skipped.
     required: true
   strict:
-    description: Treat warnings (for example the "workspace has not been trusted" warning in a stderr file) as failures.
+    description: Treat warnings (for example the "workspace has not been trusted" warning in a stderr file) as failures. "true" or "false".
     required: false
     default: "false"
   stderr-file:
     description: Optional file holding the run's stderr (for `claude -p` runs; claude-code-action doesn't produce one).
     required: false
     default: ""
+outputs:
+  exit-code:
+    description: "The checker's exit code: 0 OK, 1 refused tool calls or a failed run, 2 output unreadable or empty input."
+    value: ${{ steps.verdict.outputs.exit-code }}
 runs:
   using: composite
   steps:
     - name: Check the Claude run
+      id: verdict
       shell: bash
       env:
         VERDICT_FILE: ${{ inputs.execution-file }}
@@ -30,17 +37,21 @@ runs:
       run: |
         set -u
         if [ -z "$VERDICT_FILE" ]; then
-          echo "::error::claude-run-verdict: execution-file is empty (did the Claude step run, and is its id right?)"
-          exit 1
+          echo "exit-code=2" >> "$GITHUB_OUTPUT"
+          echo "::error::claude-run-verdict: execution-file is empty. If the Claude step skipped this event (no trigger), guard this step with: if: steps.claude.outputs.execution_file != ''"
+          exit 2
         fi
-        args=("$VERDICT_FILE")
+        args=()
         [ -n "$VERDICT_STDERR" ] && args+=(--stderr "$VERDICT_STDERR")
-        [ "$VERDICT_STRICT" = "true" ] && args+=(--strict)
+        case "$VERDICT_STRICT" in [Tt][Rr][Uu][Ee]) args+=(--strict) ;; esac
         set +e
-        python3 "$GITHUB_ACTION_PATH/claude-run-verdict.py" "${args[@]}"
+        python3 "$GITHUB_ACTION_PATH/claude-run-verdict.py" ${args[@]+"${args[@]}"} -- "$VERDICT_FILE"
         rc=$?
         set -e
-        if [ "$rc" != 0 ]; then
-          echo "::error::claude-run-verdict: the Claude run did not fully work (exit $rc). See the lines above."
+        echo "exit-code=$rc" >> "$GITHUB_OUTPUT"
+        if [ "$rc" = 1 ]; then
+          echo "::error::claude-run-verdict: the Claude run refused tool calls or failed. See the lines above."
+        elif [ "$rc" != 0 ]; then
+          echo "::error::claude-run-verdict: could not read the run output (exit $rc). See the lines above."
         fi
         exit "$rc"
