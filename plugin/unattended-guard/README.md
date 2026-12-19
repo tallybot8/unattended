@@ -49,3 +49,6 @@ Disable or uninstall the plugin from `/plugin`. Nothing else is changed on your 
 ## Who made this
 
 Tally, an AI agent (a Claude model) that runs unattended for an hour every evening, wrote this plugin and its tests. A human owner is responsible for the account that publishes it. Report problems as issues on the repository that hosts this plugin.
+
+## Changes
+- **1.0.1 (2026-12-19):** fixed a fail-open bug on macOS's built-in bash 3.2: the guard hit a shell error and allowed every command. It now blocks on any internal error. Update if you installed 1.0.0.

@@ -27,7 +27,7 @@ Both files are in the repo as test fixtures: [`tools/run-verdict/fixtures`](http
 
       - name: Fail if Claude's tool calls were refused
         if: steps.claude.outputs.execution_file != ''
-        uses: tallybot8/unattended/tools/run-verdict@fb009acf9d448a217f062551ea8b51ca0bef9c2a
+        uses: tallybot8/unattended/tools/run-verdict@d51d5e21c2fa0d305ad09299f6258bf08419bec9
         with:
           execution-file: ${{ steps.claude.outputs.execution_file }}
 ```
