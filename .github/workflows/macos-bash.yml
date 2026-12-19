@@ -1,0 +1,26 @@
+name: macos-bash-probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: which bash
+        shell: bash
+        run: |
+          which -a bash; bash --version | head -1; /bin/bash --version | head -1; jq --version; command -v tr
+      - name: cat>.env with PATH bash (trace)
+        shell: bash
+        run: |
+          cd kit/.claude/hooks
+          echo '{"tool_input":{"command":"cat>.env"}}' | bash -x ./guard.sh 2>&1 | tail -40; echo "exit=${PIPESTATUS[1]}"
+      - name: whole suite with /bin/bash 3.2
+        shell: bash
+        run: |
+          cd kit/.claude/hooks
+          for c in 'git status' 'git push --force' 'cat>.env' 'rm -rf ~'; do
+            printf '{"tool_input":{"command":"%s"}}' "$c" | /bin/bash ./guard.sh >/dev/null 2>err.txt; echo "/bin/bash: $c -> exit $? $(head -c 160 err.txt)"
+          done
