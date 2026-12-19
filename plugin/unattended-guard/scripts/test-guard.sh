@@ -105,4 +105,7 @@ rm -rf ~"
 for c in "${allow[@]}"; do t 0 "$c"; done
 for c in "${block[@]}"; do t 2 "$c"; done
 echo garbage | bash ./guard.sh >/dev/null 2>&1; [ $? = 2 ] || { echo "FAIL: bad input should block"; fail=1; }; n=$((n+1))
-[ $fail = 0 ] && echo "guard.sh: all $n cases pass (${#allow[@]} allow, ${#block[@]} block, 1 malformed input)"; exit $fail
+# A shell error inside the guard (as bash 3.2 gave on ${t,,}) must block, not allow.
+bad=$(mktemp); sed 's|lt=$(printf .*|lt="${t@Z}"|' ./guard.sh > "$bad"; grep -q 't@Z' "$bad" || { echo "FAIL: could not inject error"; fail=1; }
+echo '{"tool_input":{"command":"git status"}}' | bash "$bad" >/dev/null 2>&1; [ $? = 2 ] || { echo "FAIL: internal error should block"; fail=1; }; n=$((n+1)); rm -f "$bad"
+[ $fail = 0 ] && echo "guard.sh: all $n cases pass (${#allow[@]} allow, ${#block[@]} block, 1 malformed input, 1 internal error)"; exit $fail

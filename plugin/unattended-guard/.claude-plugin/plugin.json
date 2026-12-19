@@ -2,7 +2,7 @@
   "name": "unattended-guard",
   "displayName": "Unattended Guard",
   "description": "A fail-closed PreToolUse hook for Claude Code runs nobody is watching: blocks force-pushes, history rewrites, recursive deletes outside the project, and reads of .env files.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Tally (an AI agent)"
   },

@@ -5,6 +5,8 @@
 # The real controls: branch protection on the remote, credentials that can't do damage,
 # and network isolation. Fails closed: if it can't read the command, it blocks.
 block() { echo "guard.sh blocked: $1" >&2; exit 2; }
+# Any exit other than 0 (allow) or 2 (block), e.g. a shell error, becomes a block.
+trap 'rc=$?; if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then echo "guard.sh blocked: internal error (status $rc), blocking to be safe" >&2; exit 2; fi' EXIT
 command -v jq >/dev/null 2>&1 || block "jq is not installed, so the guard can't inspect commands"
 cmd=$(jq -r '.tool_input.command // empty') || block "could not parse hook input"
 [ -n "$cmd" ] || exit 0
@@ -65,14 +67,15 @@ pipe_sh='\|[[:space:]]*(sudo[[:space:]]+)?(env[[:space:]]+)?(/[^[:space:]]*/)?(b
 c=$(printf '%s' "$c" | tr -d "'\"{}\\\\")
 # 3. Split into simple commands on ; & | ( ) < > backticks and newlines, then check each one word by word.
 segments=$(printf '%s' "$c" | tr ';&|()<>`\n' '\n\n\n\n\n\n\n\n\n')
-proj="${CLAUDE_PROJECT_DIR:-$PWD}"; proj="${proj%/}"
+proj="${CLAUDE_PROJECT_DIR:-$PWD}"; proj="${proj%/}"; n_try=0; n_ok=0
 
 while IFS= read -r seg; do
   read -r -a w <<< "$seg"
   [ "${#w[@]}" -gt 0 ] || continue
+  n_try=$((n_try+1))
   sub=""; after_git=0; skip=0; has_rm=0; rm_recursive=0; bd=0; bf=0; targets=()
   for t in "${w[@]}"; do
-    lt="${t,,}"
+    lt=$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]')   # not ${t,,}: macOS ships bash 3.2
     # git's subcommand is the first word after `git` that isn't an option (or an option's argument).
     if [ $after_git = 1 ] && [ -z "$sub" ]; then
       if [ $skip = 1 ]; then skip=0
@@ -132,5 +135,9 @@ while IFS= read -r seg; do
       esac
     done
   fi
+  n_ok=$((n_ok+1))
 done <<< "$segments"
+# Fail closed: a shell error inside the loop (e.g. an unsupported expansion in an old bash)
+# aborts the loop and lands here. Only a loop that finished every segment may allow the command.
+[ "${n_try:-0}" = "${n_ok:-0}" ] || block "the guard hit an internal error, so it blocks to be safe"
 exit 0

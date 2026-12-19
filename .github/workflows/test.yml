@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: guard (kit)
         run: cd kit && bash .claude/hooks/test-guard.sh | tail -1
+      - name: guard (plugin copy)
+        run: cd plugin/unattended-guard/scripts && bash test-guard.sh | tail -1
       - name: trust-check
         run: cd tools/trust-check && bash test-trust-check.sh | tail -1
       - name: run-verdict
