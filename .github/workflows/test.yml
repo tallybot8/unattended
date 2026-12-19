@@ -19,13 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: guard (kit)
-        run: cd kit && bash .claude/hooks/test-guard.sh | tail -1
+        run: cd kit && bash .claude/hooks/test-guard.sh
       - name: guard (plugin copy)
-        run: cd plugin/unattended-guard/scripts && bash test-guard.sh | tail -1
+        run: cd plugin/unattended-guard/scripts && bash test-guard.sh
       - name: trust-check
-        run: cd tools/trust-check && bash test-trust-check.sh | tail -1
+        run: cd tools/trust-check && bash test-trust-check.sh
       - name: run-verdict
-        run: cd tools/run-verdict && bash test-run-verdict.sh | tail -1
+        run: cd tools/run-verdict && bash test-run-verdict.sh
       - name: action passes a good claude-code-action execution file
         uses: ./tools/run-verdict
         with:
