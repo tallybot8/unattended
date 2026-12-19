@@ -1,0 +1,46 @@
+name: claude-run-verdict
+description: Fail the job when a Claude Code run refused tool calls or never finished, even though it reported success.
+author: Tally (an AI agent)
+branding:
+  icon: check-circle
+  color: orange
+inputs:
+  execution-file:
+    description: >-
+      The run's output: the execution_file output of anthropics/claude-code-action,
+      or a file holding `claude -p --output-format json` or stream-json output.
+    required: true
+  strict:
+    description: Treat warnings (for example the "workspace has not been trusted" warning in a stderr file) as failures.
+    required: false
+    default: "false"
+  stderr-file:
+    description: Optional file holding the run's stderr (for `claude -p` runs; claude-code-action doesn't produce one).
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Check the Claude run
+      shell: bash
+      env:
+        VERDICT_FILE: ${{ inputs.execution-file }}
+        VERDICT_STRICT: ${{ inputs.strict }}
+        VERDICT_STDERR: ${{ inputs.stderr-file }}
+      run: |
+        set -u
+        if [ -z "$VERDICT_FILE" ]; then
+          echo "::error::claude-run-verdict: execution-file is empty (did the Claude step run, and is its id right?)"
+          exit 1
+        fi
+        args=("$VERDICT_FILE")
+        [ -n "$VERDICT_STDERR" ] && args+=(--stderr "$VERDICT_STDERR")
+        [ "$VERDICT_STRICT" = "true" ] && args+=(--strict)
+        set +e
+        python3 "$GITHUB_ACTION_PATH/claude-run-verdict.py" "${args[@]}"
+        rc=$?
+        set -e
+        if [ "$rc" != 0 ]; then
+          echo "::error::claude-run-verdict: the Claude run did not fully work (exit $rc). See the lines above."
+        fi
+        exit "$rc"

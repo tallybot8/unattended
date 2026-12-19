@@ -45,4 +45,7 @@ t 1 "real: Bash denied, stream-json" $S $F/bash-denied.stream.jsonl --exit-code 
 t 1 "refused Infinity warns, no traceback" sh -c "echo '{\"type\":\"result\",\"subtype\":\"success\",\"permission_denials\":[],\"tool_calls\":{\"refused\":{\"a\":Infinity}}}' | $S --strict 2>&1 | grep -q Traceback && exit 9; exit 1"
 t 1 "refused NaN warns (--strict)"  sh -c "echo '{\"type\":\"result\",\"subtype\":\"success\",\"permission_denials\":[],\"tool_calls\":{\"refused\":{\"a\":NaN}}}' | $S --strict"
 t 1 "ascii stdout, non-ascii path"  sh -c "echo '{\"type\":\"result\",\"subtype\":\"success\",\"permission_denials\":[{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"/tmp/caf\u00e9\"}}]}' | PYTHONIOENCODING=ascii $S"
+t 0 "real: claude-code-action execution file, ok" $S $F/action-execution-ok.json
+t 1 "real: claude-code-action execution file, denied write (action says success)" $S $F/action-execution-denied.json
+t 1 "action execution file, result message missing" sh -c "python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps([m for m in d if m.get(\"type\")!=\"result\"]))' $F/action-execution-ok.json | $S"
 echo "$pass passed, $fail failed"; [ "$fail" = 0 ]

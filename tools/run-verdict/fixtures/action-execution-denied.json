@@ -1,0 +1,479 @@
+[
+  {
+    "type": "system",
+    "subtype": "init",
+    "cwd": "/tmp/sdk-cap-9OVThq",
+    "tools": [
+      "Task",
+      "Artifact",
+      "ArtifactComments",
+      "ArtifactData",
+      "Bash",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "Edit",
+      "EnterWorktree",
+      "ExitWorktree",
+      "ListAgents",
+      "ListConnectors",
+      "ListPlugins",
+      "ListSkills",
+      "McpTaskCheck",
+      "Monitor",
+      "NotebookEdit",
+      "PushNotification",
+      "Read",
+      "ReadNotifications",
+      "ReportFindings",
+      "SavePlugin",
+      "ScheduleWakeup",
+      "SearchMcpRegistry",
+      "SearchPlugins",
+      "SearchSkills",
+      "SendMessage",
+      "SendUserFile",
+      "ShowOnboardingRolePicker",
+      "Skill",
+      "SuggestConnectors",
+      "SuggestPluginInstall",
+      "SuggestSkills",
+      "TaskStop",
+      "ToolSearch",
+      "WebSearch",
+      "Workflow",
+      "Write"
+    ],
+    "model": "claude-haiku-5-5",
+    "permissionMode": "default",
+    "claude_code_version": "2.1.353"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011CiBsj3KTfMaxikxMhpoLw",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSmQcKEAgkGAI4AUIIdGhpbmtpbmcSDBuxzn76Oq8xiKjKiBoMnW14EwgZvKnKv30iIjAjlAOzNazaKSlnJH6hLsbchcw7deJ6AEBqvi9Moa9vsExdi5URUyyrgT+5uO5Tz5QqtgY9wUJrIbSay7yAbhfzt9ETwaenV59VJPSJw8Q0/fHJ48+qx02KJR5LTnthOX/4IV2ztQZ9uekckoLJR1YT9ZFCqSaqDLFqnCsvIofbvORuTbMywei0XMmVr3tKFmhgH1QHLlsWSimzIfdh49PEyj+E6yFU5DFqgfGpiqwiuh/ZcXkOpGjw5DQKnQDPhByc8pQBHrMJMn8N1HZM/r2LR8pZ4+YWTfg+p7OhflOpUv1tRxzfasz+fiee36k3MwGbzNxtUJIuQmDxtPEHGmDpfkDODKPlIefor0B12982qd/p2NYeUPqq7tgKamLbRPTYcK9yPYBv3wBeuq+iBCsx3x0/6w2Z7fX5J4NfZV7rCgWoWzg0UqWowtzOpUt1+jU0SOlkMpOkY+Bch5glnw3NDee7m6H5fMf5v3MeoVZtSEm6b9LDv5bDv2Zpi44cb+CmwQa8qfC15/sAjnLMRAHAadCZyAz0PZEWcHdVTPjlbAevp73iWR9P4EFk+6PPuB0YGnJhu0nfUpfW4eW6q87XUx7t2dg0JdN7E9at4VZfd3aznRES6G9lEIGmPW/83je3z1nbjkbjcvG5P/aL+QQzQqxYgpRcnFs5FGoBFNIf4y5TBOOym+DvFzlMGGAvAJH5BC+xMmU6iEp/eFo+gYX3h4ypuU1ofzFeUEJd6jvne+r9lugHdltAlU4yXs5akE9xZEpQxJ+Z3jd8eLFHDmhBdt90sJyfdpXKWv/s+7WeJO4COPYyAncHK5UggvGH8KODfiCOL1DDtMSen6VXUK4DFOFwr4cMZBNg6RS3a5BtdrrHl+9sGFE1nUyxWvmFLCWz904vJe+mL3o9+23nsdafu+4DvfwYJaXPlHui+Y4A55Vb8HcahydaEndJota1a9P37kAWLjJwLT9dZ/cZlZ1KXKqI1iXzKkAn39ZWDeN8stRol0y3UYaSJjetwkJr5RepJdjPGQcpZ3VpVwCOhm0US7HArXMs0TCk8mBD/aQXj2UFSh+mh4/Gayj8l83d68liGa6FpPfVYBEyV1BoFcC/86Dzz0BWQyCitYIrLuy508O85hwui8OdMtUDo0XtNDi2cvcjGkdYKYQYAQ=="
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 37480,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 37480
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "timestamp": "2026-12-19T22:29:57.147Z",
+    "request_id": "req_011CiBsj3AHZ7PpidVL5w8eh",
+    "thinking_duration_ms": 504,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011CiBsj3KTfMaxikxMhpoLw",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01J4D8Pm8pasMDm2zrXLUWzg",
+          "name": "Write",
+          "input": {
+            "file_path": "/tmp/sdk-cap-9OVThq/hello.txt",
+            "content": "hi\n"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 37480,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 37480
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "timestamp": "2026-12-19T22:29:57.364Z",
+    "request_id": "req_011CiBsj3AHZ7PpidVL5w8eh",
+    "wire_tool_inputs": {
+      "toolu_01J4D8Pm8pasMDm2zrXLUWzg": {
+        "file_path": "/tmp/sdk-cap-9OVThq/hello.txt",
+        "content": "hi\n"
+      }
+    }
+  },
+  {
+    "type": "system",
+    "subtype": "permission_denied",
+    "tool_name": "Write",
+    "tool_use_id": "toolu_01J4D8Pm8pasMDm2zrXLUWzg",
+    "message": "Claude requested permissions to write to /tmp/sdk-cap-9OVThq/hello.txt, but you haven't granted it yet."
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "content": "Claude requested permissions to write to /tmp/sdk-cap-9OVThq/hello.txt, but you haven't granted it yet.",
+          "is_error": true,
+          "tool_use_id": "toolu_01J4D8Pm8pasMDm2zrXLUWzg"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "timestamp": "2026-12-19T22:29:57.373Z",
+    "tool_use_result": "Error: Claude requested permissions to write to /tmp/sdk-cap-9OVThq/hello.txt, but you haven't granted it yet.",
+    "tool_result_meta": [
+      {
+        "id": "toolu_01J4D8Pm8pasMDm2zrXLUWzg",
+        "non_execution_kind": "user-rejected",
+        "permission_decision": {
+          "decision": "reject",
+          "source": "config"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011CiBsj8dCZj9ZZMfqo77jh",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "The Write tool was refused: it asked for permission to write `/tmp/sdk-cap-9OVThq/hello.txt`, and that permission wasn't granted. As you instructed, I didn't retry, so `hello.txt` has not been created."
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 288,
+        "cache_read_input_tokens": 37480,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 288
+        },
+        "output_tokens": 1,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "timestamp": "2026-12-19T22:29:58.097Z",
+    "request_id": "req_011CiBsj8aE9NyBvAmZHuU9s"
+  },
+  {
+    "duration_api_ms": 1988,
+    "stop_reason": "end_turn",
+    "total_cost_usd": 0.0080733,
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 37768,
+      "cache_read_input_tokens": 37480,
+      "output_tokens": 289,
+      "output_tokens_details": {
+        "thinking_tokens": 113
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37768,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 82,
+          "cache_read_input_tokens": 37480,
+          "cache_creation_input_tokens": 288,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 288
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 289,
+        "cacheReadInputTokens": 37480,
+        "cacheCreationInputTokens": 37768,
+        "webSearchRequests": 0,
+        "costUSD": 0.0080733,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 113,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 37768,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [
+      {
+        "tool_name": "Write",
+        "tool_use_id": "toolu_01J4D8Pm8pasMDm2zrXLUWzg",
+        "tool_input": {
+          "file_path": "/tmp/sdk-cap-9OVThq/hello.txt",
+          "content": "hi\n"
+        }
+      }
+    ],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 2,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "The Write tool was refused: it asked for permission to write `/tmp/sdk-cap-9OVThq/hello.txt`, and that permission wasn't granted. As you instructed, I didn't retry, so `hello.txt` has not been created.",
+    "ttft_ms": 1068,
+    "type": "result",
+    "duration_ms": 2028,
+    "tool_calls": {
+      "refused": {
+        "read_only": 0,
+        "sent": 0,
+        "may_change": 1
+      },
+      "not_refused": {
+        "read_only": 0,
+        "sent": 0,
+        "may_change": 0
+      }
+    },
+    "ttft_stream_ms": 564,
+    "time_to_request_ms": 33,
+    "time_to_request_phases_ms": {
+      "other": 3,
+      "system_prompt": 0,
+      "resume_other": 0,
+      "process_user_input": 1,
+      "input_attachments": 5,
+      "input_hooks": 1,
+      "conversation_append": 0,
+      "transcript_persist": 1,
+      "tool_pool_refresh": 1,
+      "init_message": 3,
+      "init_frame_send": 3,
+      "engine_pickup": 0,
+      "loop_entry": 1,
+      "message_prep": 0,
+      "model_config_wait": 0,
+      "autocompact": 2,
+      "request_announcements": 4,
+      "query_setup": 0,
+      "model_gates": 0,
+      "tool_schema_build": 4,
+      "message_normalization": 1,
+      "client_creation": 1,
+      "request_build": 2
+    },
+    "turn_start_resume_kind": "none",
+    "process_turn_index": 0,
+    "time_to_request_loop_lag_ms": 0,
+    "time_to_request_cpu_ms": 33,
+    "time_to_request_major_faults": 0,
+    "process_rss_mib_turn_start": 149,
+    "process_anon_mib_turn_start": 34,
+    "process_rss_mib_result": 162,
+    "process_anon_mib_result": 32,
+    "process_peak_rss_mib": 164,
+    "process_cpu_ms_turn": 131,
+    "process_wall_ms_turn": 2028,
+    "tool_pool_build_count": 4,
+    "tool_pool_build_lapsed_count": 0,
+    "tool_pool_moved_at_lapse_count": 0,
+    "tool_pool_limit_ms": 30000,
+    "process_cpu_ms_streaming": 40,
+    "process_wall_ms_streaming": 1081,
+    "main_stream_count": 2,
+    "main_stream_event_count": 38,
+    "main_stream_chunk_count": 25,
+    "process_turn_states": {
+      "main_stream": {
+        "cpu_ms": 40,
+        "wall_ms": 1081,
+        "entries": 2
+      },
+      "first_event_wait": {
+        "cpu_ms": 44,
+        "wall_ms": 901,
+        "entries": 2
+      },
+      "before_first_request": {
+        "cpu_ms": 33,
+        "wall_ms": 33,
+        "entries": 1
+      },
+      "between_requests": {
+        "cpu_ms": 11,
+        "wall_ms": 11,
+        "entries": 1
+      },
+      "after_last_request": {
+        "cpu_ms": 3,
+        "wall_ms": 2,
+        "entries": 1
+      }
+    },
+    "input_attachments_detail": {
+      "slowest_producer": "skill_listing",
+      "slowest_producer_ms": 4,
+      "cpu_ms": 5,
+      "major_faults": 0,
+      "setup_ms": 0,
+      "prompt_producers_ms": 0,
+      "ambient_start_ms": 0,
+      "ambient_wait_ms": 3,
+      "render_ms": 0,
+      "producers": 44,
+      "token_counts": 0
+    },
+    "tool_schema_build_detail": {
+      "betas_ms": 0,
+      "waits_ms": 0,
+      "placement_ms": 1,
+      "render_ms": 3,
+      "after_ms": 0,
+      "other_ms": 0,
+      "tools": 16,
+      "new_schemas": 16
+    },
+    "message_normalization_detail": {
+      "before_ms": 0,
+      "normalize_ms": 0,
+      "images_ms": 0,
+      "post_process_ms": 0,
+      "after_ms": 1,
+      "other_ms": 0,
+      "messages": 12,
+      "wire_messages": 2
+    },
+    "request_build_detail": {
+      "records_ms": 0,
+      "system_ms": 0,
+      "headers_ms": 0,
+      "cache_break_record_ms": 1,
+      "plans_ms": 0,
+      "retry_setup_ms": 1,
+      "sent_build_ms": 0,
+      "record_attempt_ms": 0,
+      "other_ms": 0,
+      "sent_build_safety_context_ms": 0,
+      "sent_build_cache_breakpoints_ms": 0,
+      "sent_build_surrogate_scan_ms": 0
+    },
+    "first_content_frame_ms": 564,
+    "time_to_request_from_spawn_ms": 317107,
+    "warm_spare_claimed": false,
+    "flag_fetch_kick": "not_asked_warm",
+    "time_origin_ms": 1797719395626.6436,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-haiku-5-5": {
+        "inputTokens": 4,
+        "outputTokens": 289,
+        "cacheReadInputTokens": 37480,
+        "cacheCreationInputTokens": 37768,
+        "webSearchRequests": 0,
+        "costUSD": 0.0080733,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 113,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 37768,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "process_start_tuning": 0
+  }
+]

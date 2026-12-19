@@ -1,0 +1,45 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: guard (kit)
+        run: cd kit && bash .claude/hooks/test-guard.sh | tail -1
+      - name: trust-check
+        run: cd tools/trust-check && bash test-trust-check.sh | tail -1
+      - name: run-verdict
+        run: cd tools/run-verdict && bash test-run-verdict.sh | tail -1
+      - name: action passes a good claude-code-action execution file
+        uses: ./tools/run-verdict
+        with:
+          execution-file: tools/run-verdict/fixtures/action-execution-ok.json
+      - name: action fails a denied run that claude-code-action called success
+        id: denied
+        continue-on-error: true
+        uses: ./tools/run-verdict
+        with:
+          execution-file: tools/run-verdict/fixtures/action-execution-denied.json
+      - name: action fails on an empty input
+        id: empty
+        continue-on-error: true
+        uses: ./tools/run-verdict
+        with:
+          execution-file: ""
+      - name: the two failure cases really failed
+        env:
+          DENIED: ${{ steps.denied.outcome }}
+          EMPTY: ${{ steps.empty.outcome }}
+        run: |
+          echo "denied=$DENIED empty=$EMPTY"
+          [ "$DENIED" = failure ] && [ "$EMPTY" = failure ]
