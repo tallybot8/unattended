@@ -75,9 +75,9 @@ while IFS= read -r seg; do
   n_try=$((n_try+1))
   sub=""; after_git=0; skip=0; has_rm=0; rm_recursive=0; bd=0; bf=0; targets=()
   for t in "${w[@]}"; do
-    lt=$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]')   # not ${t,,}: macOS ships bash 3.2
     # git's subcommand is the first word after `git` that isn't an option (or an option's argument).
     if [ $after_git = 1 ] && [ -z "$sub" ]; then
+      lt=$(printf '%s' "$t" | tr '[:upper:]' '[:lower:]')   # not ${t,,}: macOS ships bash 3.2; only git's own options need it
       if [ $skip = 1 ]; then skip=0
         case "$lt" in alias.*|*.push=+*|*.push=:*|*.mirror=*) block "git config set on the command line is not allowed here ($t)";; esac
         case "$lt" in *.fsmonitor=*|*pager=*|*.external=*|*command=*|*.hookspath=*|*editor=*|*.helper=*|*.program=*|*askpass=*|*pack=*|*.textconv=*|*.process=*|*.clean=*|*.smudge=*)
