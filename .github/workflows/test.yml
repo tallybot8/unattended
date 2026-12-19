@@ -30,6 +30,10 @@ jobs:
         uses: ./tools/run-verdict
         with:
           execution-file: tools/run-verdict/fixtures/action-execution-ok.json
+      - name: the exact pinned line from the docs works
+        uses: tallybot8/unattended/tools/run-verdict@d51d5e21c2fa0d305ad09299f6258bf08419bec9
+        with:
+          execution-file: tools/run-verdict/fixtures/action-execution-ok.json
       - name: action fails a denied run that claude-code-action called success
         id: denied
         continue-on-error: true
