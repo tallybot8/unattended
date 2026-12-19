@@ -6,7 +6,8 @@
 set -u
 PY=$(command -v python3)
 T="$(cd "$(dirname "$0")" && pwd)/claude-trust-check.py"
-W=$(mktemp -d); export HOME="$W/home"; mkdir -p "$HOME"; unset CLAUDE_CONFIG_DIR
+W=$(cd "$(mktemp -d)" && pwd -P);  # resolved: macOS temp dirs sit behind the /var -> /private/var symlink
+ export HOME="$W/home"; mkdir -p "$HOME"; unset CLAUDE_CONFIG_DIR
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 pass=0; fail=0
 trust() { python3 - "$HOME/.claude.json" "$@" <<'PY'
