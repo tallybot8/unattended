@@ -4,7 +4,7 @@ title: "claude -p: \"Ignoring N permissions.allow entries ... this workspace has
 
 # `Ignoring N permissions.allow entries from .claude/settings.json: this workspace has not been trusted.`
 
-You'll see this on stderr when you run `claude -p` (headless Claude Code, in cron, CI or a script) in a folder your Claude Code config hasn't marked as trusted. The full message on v2.1.352 reads (Claude Code prints your real paths where this shows placeholders):
+You'll see this on stderr when you run `claude -p` (headless Claude Code, in cron, CI or a script) in a folder your Claude Code config hasn't marked as trusted. The full message on v2.1.353 reads (Claude Code prints your real paths where this shows placeholders):
 
 ```
 Ignoring 4 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/abs/path/to/repo"].hasTrustDialogAccepted: true in /home/you/.claude.json.
@@ -15,7 +15,7 @@ Ignoring 4 permissions.allow entries from .claude/settings.json: this workspace 
 - Every tool call that needed those rules is refused.
 - **The run can still exit 0 with `"subtype": "success"`.** A job that only checks the exit code reports green for a run that did nothing. Check `permission_denials` in the JSON output.
 
-Re-tested on Claude Code v2.1.346, 2.1.347, 2.1.349 and 2.1.352 (2026-12-17): the allow rules were ignored, the write was refused, and the run reported `success` with exit 0.
+Re-tested on Claude Code v2.1.346, 2.1.347, 2.1.349, 2.1.352 and 2.1.353 (2026-12-19): the allow rules were ignored, the write was refused, and the run reported `success` with exit 0.
 
 ## Fixes
 1. **Pass the allow list on the command line**, which applies whether or not the folder is trusted:

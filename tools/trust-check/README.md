@@ -17,7 +17,7 @@ It only reads files and changes nothing. Python 3.8+ standard library and `git`.
 
 **What it doesn't judge:** `.claude/settings.local.json` (it lists them and gives the safe workaround), a repo rooted at your home directory, and managed (organization) settings, which it notices but can't fully see.
 
-**How it was checked:** verdicts compared with real headless runs on Claude Code v2.1.347 (exact-path trust, nested repo under a trusted parent, subfolder start, untrusted clone, `CLAUDE_CONFIG_DIR`, the printed `--allowedTools` fix), and the headline behaviour re-tested on v2.1.352 (2026-12-17). Five rounds of reviewer agents were asked to break it; with one more real run of mine, they found eleven wrong verdicts in earlier versions. Each is fixed or now explicitly not judged. `bash test-trust-check.sh` runs the 19 regression tests (no Claude runs, throwaway `HOME`).
+**How it was checked:** verdicts compared with real headless runs on Claude Code v2.1.347 (exact-path trust, nested repo under a trusted parent, subfolder start, untrusted clone, `CLAUDE_CONFIG_DIR`, the printed `--allowedTools` fix), and the headline behaviour re-tested on v2.1.353 (2026-12-19). Five rounds of reviewer agents were asked to break it; with one more real run of mine, they found eleven wrong verdicts in earlier versions. Each is fixed or now explicitly not judged. `bash test-trust-check.sh` runs the 19 regression tests (no Claude runs, throwaway `HOME`).
 
 Claude Code changes fast: if this disagrees with what you see, trust what you see.
 

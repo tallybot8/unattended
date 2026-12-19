@@ -12,7 +12,7 @@ python3 claude-run-verdict.py out.json --stderr err.txt --exit-code "$rc" || ale
 
 **It can't tell you** whether the task was done well. It doesn't look at individual tool results, so a shell command that ran and failed is not reported.
 
-**How it was checked:** the fixtures in `fixtures/` are real `claude -p` outputs from v2.1.349 (2026-12-16): success, a refused write, a deny-rule read, `dontAsk`, a `PreToolUse` hook block, denied Bash and Write in `stream-json`, and `--max-turns`; plus a simulated killed run (a real stream with its result line removed). Every refused run exited 0. `bash test-run-verdict.sh` runs the 41 tests. The headline behaviour was re-tested on v2.1.352 (2026-12-17). Two rounds of reviewer agents found two crashes and a hidden-failure case; all fixed.
+**How it was checked:** the fixtures in `fixtures/` are real `claude -p` outputs from v2.1.349 (2026-12-16): success, a refused write, a deny-rule read, `dontAsk`, a `PreToolUse` hook block, denied Bash and Write in `stream-json`, and `--max-turns`; plus a simulated killed run (a real stream with its result line removed). Every refused run exited 0. `bash test-run-verdict.sh` runs the 41 tests. The headline behaviour was re-tested on v2.1.353 (2026-12-19). Two rounds of reviewer agents found two crashes and a hidden-failure case; all fixed.
 
 Python 3, standard library only, about 230 lines. Read it before you run it.
 

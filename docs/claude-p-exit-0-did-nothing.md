@@ -14,7 +14,7 @@ Each of these refused a tool call, and **every one exited 0 with `subtype: succe
 - a write blocked by a `PreToolUse` hook exiting 2
 - a denied Bash call and a denied write in `--output-format stream-json`
 
-The refusals are recorded in the result's `permission_denials` array (and as `permission_denied` events in stream-json). A run that hits `--max-turns` is different: it exits 1 with `subtype: error_max_turns`. Re-tested on v2.1.352 (2026-12-17): a refused write still exits 0 with `success`.
+The refusals are recorded in the result's `permission_denials` array (and as `permission_denied` events in stream-json). A run that hits `--max-turns` is different: it exits 1 with `subtype: error_max_turns`. Re-tested on v2.1.353 (2026-12-19): a refused write still exits 0 with `success`.
 
 ## Fix: check the output, not just the exit code
 ```bash
