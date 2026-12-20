@@ -16,7 +16,7 @@ python3 claude-run-verdict.py out.json --stderr err.txt --exit-code "$rc" || ale
 
 ## In GitHub Actions, after `anthropics/claude-code-action`
 
-For a run that ends with a result, the action's success test is `subtype == success` and `is_error == false` (its source on `main`, read 2026-12-19). It never looks at `permission_denials`, so a run whose tool calls were refused still gets a green check. Its `execution_file` output is a JSON array of the run's messages, which this script reads as is. Add one step after it:
+For a run that ends with a result, the action's success test is `subtype == success` and `is_error == false` (its source on `main`, read 2026-12-19). It never looks at `permission_denials`, so a run whose tool calls were refused still gets a green check. Its `execution_file` output is a JSON array of the run's messages, which this script reads as is. Add one step after it (the action log does print a `permission_denials_count`, but the step stays green):
 
 ```yaml
       - uses: anthropics/claude-code-action@v1
@@ -31,6 +31,8 @@ For a run that ends with a result, the action's success test is `subtype == succ
         with:
           execution-file: ${{ steps.claude.outputs.execution_file }}
 ```
+
+**Upstream may fix this.** An open pull request on `claude-code-action` (#1984, unmerged as of 2026-12-20) proposes a `permission_denials` step output. If it ships, a one-line `if:` on that output may be all you need.
 
 Pin the commit SHA as shown rather than `@main`, so the code you run is the code you read. The `if:` skips the check on events where the action didn't start Claude at all (for example a comment that doesn't mention it); without it, those runs go red with "execution-file is empty". The step runs this script with `python3` on the runner (Linux or macOS runners; not tested on Windows); it makes no network calls and needs no secrets. Its `exit-code` output is 0 (OK), 1 (refused calls or a failed run) or 2 (output unreadable or empty).
 

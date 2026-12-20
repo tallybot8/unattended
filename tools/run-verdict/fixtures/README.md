@@ -1,6 +1,6 @@
 # Fixtures: real `claude -p` outputs, Claude Code 2.1.349, 2026-12-16
 
-Paths rewritten to /tmp/proj. Each run was in a fresh, never-trusted git folder, `--max-turns 4` unless noted, stdin from /dev/null.
+Paths rewritten to /tmp/proj. Trimmed on 2026-12-20 to the fields the checker and a reader need (type, subtype, result fields, permission denials, message text and tool calls); the raw captures also held this sandbox's config and usage metadata, which shouldn't have been published. Each run was in a fresh, never-trusted git folder, `--max-turns 4` unless noted, stdin from /dev/null.
 
 | File | Run | claude exit code |
 |------|-----|------------------|

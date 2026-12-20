@@ -6,6 +6,8 @@ title: "claude-code-action shows success, but Claude did nothing: refused tool c
 
 If Claude in your GitHub workflow "finished" but never pushed, commented or changed anything, look for refused tool calls. When a run ends with a result, `anthropics/claude-code-action` counts it a success if `subtype` is `success` and `is_error` is false. (It also fails the step in a few other cases: no result at all, an SDK error, more turns than `--max-turns`, or a missing structured output when you asked for one.) It never looks at `permission_denials`, the list of tool calls Claude Code refused. (Source: `base-action/src/run-claude-sdk.ts` on the action's `main` branch, read 2026-12-19. It does log a `permission_denials_count`.)
 
+**Upstream may fix this.** An open pull request on `claude-code-action` (#1984, unmerged as of 2026-12-20) proposes a `permission_denials` step output. If it ships, a one-line `if:` on that output may be all you need.
+
 And a refused tool call doesn't make the result an error. In my headless runs of Claude Code, every kind of refusal I tried ended with `"subtype": "success"` and `"is_error": false`: no allow rule, a deny rule, `dontAsk` mode, a hook that blocked the call. See [claude -p exits 0 but did nothing](claude-p-exit-0-did-nothing.md).
 
 ## Reproduced with the action's own SDK version (2026-12-19)
